@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>REXORA — AI Creator Studio</title>
+<style>
+:root{--bg:#090d18;--panel:#11182a;--panel2:#151f35;--line:#26334e;--txt:#f4f7ff;--muted:#9eabc4;--a:#8b7cff;--b:#31d6c2;--pink:#ff75b7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#26315b 0,transparent 35%),var(--bg);color:var(--txt);font-family:Inter,system-ui,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.side{width:248px;background:#0c1221;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;gap:22px;flex-shrink:0}.brand{display:flex;align-items:center;gap:10px;padding:4px 8px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-weight:900;color:#08111d}.brand strong{font-size:20px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:2px}.navlabel{font-size:10px;color:#71809d;letter-spacing:1.6px;padding:0 10px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{background:transparent;border:0;color:#b9c4da;text-align:left;padding:11px 12px;border-radius:11px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#1a2540;color:white}.ico{width:20px;text-align:center;font-size:17px}.sidefoot{margin-top:auto;color:#8190aa;font-size:11px;line-height:1.6;padding:10px}.main{min-width:0;flex:1;padding:25px clamp(16px,3vw,38px) 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.crumb{color:var(--muted);font-size:13px}.profile{display:flex;align-items:center;gap:9px;color:#c7d1e5;font-size:12px}.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#735fff,#24bda9);display:grid;place-items:center;font-weight:800}.page{display:none;max-width:1100px;margin:auto}.page.active{display:block}.eyebrow{color:var(--b);font-size:11px;letter-spacing:2px;font-weight:700}.hero{padding:27px;border:1px solid #344269;border-radius:22px;background:linear-gradient(115deg,#1a2542,#171b32 60%,#173b42);position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:7%;top:0;font-size:140px;color:#ffffff0c}.hero h1{font-size:clamp(27px,4vw,42px);margin:9px 0}.hero p{color:#b9c6df;max-width:620px;line-height:1.6}.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:700;color:#09111e;background:linear-gradient(100deg,var(--b),#83eedf)}.btn.secondary{background:#202d49;color:#e8edff;border:1px solid #344361}.btn.purple{background:linear-gradient(100deg,var(--a),#b5aaff);color:#101020}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:28px 0 13px}.sectionhead h2{font-size:18px;margin:0}.sectionhead span{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.tile,.panel{background:linear-gradient(150deg,var(--panel),#101729);border:1px solid var(--line);border-radius:16px;padding:17px}.tile{cursor:pointer;transition:.18s}.tile:hover{transform:translateY(-2px);border-color:#766bdb}.tile .bigico{font-size:24px}.tile h3{font-size:15px;margin:12px 0 5px}.tile p{color:var(--muted);font-size:12px;line-height:1.5;margin:0}.title{font-size:28px;margin:7px 0}.sub{color:var(--muted);line-height:1.6;font-size:13px;max-width:760px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#c3cde1}.field input,.field textarea,.field select{width:100%;background:#0b1221;border:1px solid #2a3856;border-radius:10px;padding:12px;color:white;outline:none}.field textarea{min-height:110px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--a)}.choicegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}.choice{border:1px solid #2c3b5b;background:#0d1526;padding:16px;border-radius:14px;cursor:pointer}.choice.selected{border:2px solid var(--b);background:#102b32}.choice h3{margin:0 0 6px;font-size:15px}.choice p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.choice .tag{font-size:10px;color:var(--b);letter-spacing:1px}.status{margin-top:15px;border:1px dashed #405071;border-radius:12px;padding:13px;color:#aab7cf;font-size:12px;line-height:1.6}.result{white-space:pre-wrap;background:#0b1221;border:1px solid var(--line);padding:14px;border-radius:12px;color:#d7e1f7;font-size:13px;min-height:54px;margin-top:14px}.steps{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.step{padding:7px 10px;border-radius:20px;background:#1a2540;color:#aebbd4;font-size:11px}.step.current{background:#3a3470;color:white}.footeractions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.note{font-size:11px;color:#8594af;line-height:1.6;margin-top:14px}.pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#193a3a;color:#71e5d4;font-size:10px}.mobilebar{display:none}
+@media(max-width:850px){.side{width:210px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.app{display:block}.side{display:none}.main{padding:16px 13px 85px}.top{margin-bottom:17px}.grid{grid-template-columns:1fr 1fr;gap:9px}.tile{padding:13px}.tile p{font-size:11px}.hero{padding:20px}.formgrid,.choicegrid{grid-template-columns:1fr}.field.full{grid-column:auto}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0c1221;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:10}.mobilebar button{background:transparent;border:0;color:#aebbd4;font-size:10px;display:grid;gap:3px;justify-items:center}.mobilebar button.active{color:var(--b)}.mobilebar span{font-size:18px}.profile .who{display:none}.title{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="logo">R</div><div><strong>REXORA</strong><small>AI CREATOR STUDIO</small></div></div>
+ <div><div class="navlabel">WORKSPACE</div><nav class="nav" id="sidenav">
+  <button class="active" data-page="home"><span class="ico">⌂</span>Dashboard</button>
+  <button data-page="story"><span class="ico">✎</span>AI Story Studio</button>
+  <button data-page="voice"><span class="ico">◖</span>Voice Studio</button>
+  <button data-page="animation"><span class="ico">▣</span>2D Animation</button>
+  <button data-page="video"><span class="ico">▶</span>Video Studio</button>
+  <button data-page="trends"><span class="ico">↗</span>Trend Research</button>
+  <button data-page="publish"><span class="ico">◎</span>Publish & Share</button>
+ </nav></div>
+ <div class="sidefoot">REXORA Studio<br>Build your ideas into stories.<br><span class="pill">FRONTEND STARTER</span></div>
+</aside>
+<main class="main">
+ <div class="top"><div class="crumb">Workspace / <b id="crumbname">Dashboard</b></div><div class="profile"><div class="avatar">R</div><span class="who">Creator Workspace</span></div></div>
+
+ <section class="page active" id="home">
+  <div class="hero"><div class="eyebrow">WELCOME TO REXORA</div><h1>Create beyond limits.</h1><p>कहानी से आवाज़, animation और video तक — अपने creator workflow को एक ही जगह व्यवस्थित करो।</p><div class="actions"><button class="btn" onclick="go('story')">✦ Create a Story</button><button class="btn secondary" onclick="go('voice')">Open Voice Studio</button></div></div>
+  <div class="sectionhead"><h2>Creator Workspace</h2><span>Choose where to begin</span></div>
+  <div class="grid">
+   <div class="tile" onclick="go('story')"><div class="bigico">✎</div><h3>AI Story Studio</h3><p>Shorts, motivational stories और scripts तैयार करो।</p></div>
+   <div class="tile" onclick="go('voice')"><div class="bigico">◖</div><h3>Voice Studio</h3><p>ElevenLabs या device की free voice खुद चुनो।</p></div>
+   <div class="tile" onclick="go('animation')"><div class="bigico">▣</div><h3>2D Animation</h3><p>Scenes और character movement की planning करो।</p></div>
+   <div class="tile" onclick="go('video')"><div class="bigico">▶</div><h3>Video Studio</h3><p>Video assets, format और export workflow।</p></div>
+   <div class="tile" onclick="go('trends')"><div class="bigico">↗</div><h3>Trend Research</h3><p>अपने niche और video ideas को organize करो।</p></div>
+   <div class="tile" onclick="go('publish')"><div class="bigico">◎</div><h3>Publish & Share</h3><p>Platform-ready title, description और links।</p></div>
+  </div>
+  <div class="status">शुरुआती संस्करण: यह वेबसाइट का responsive frontend है। वास्तविक AI generation, ElevenLabs API और social uploads को सुरक्षित backend तथा platform authorization से जोड़ना बाकी है।</div>
+ </section>
+
+ <section class="page" id="story">
+  <div class="eyebrow">CREATE · WRITE · DEVELOP</div><h1 class="title">AI Story Studio</h1><p class="sub">अपना विषय और अंदाज़ लिखो। यह शुरुआती संस्करण तुम्हारे brief को व्यवस्थित करता है; वास्तविक AI script generation जोड़ने के लिए AI backend/API चाहिए।</p>
+  <div class="panel"><div class="formgrid">
+   <div class="field"><label>Video format</label><select id="storyFormat"><option>YouTube Shorts (30–60 sec)</option><option>Instagram Reel</option><option>Long video</option><option>Story series</option></select></div>
+   <div class="field"><label>Story style</label><select id="storyStyle"><option>Motivational</option><option>Horror / Suspense</option><option>Emotional</option><option>Mythological</option><option>Knowledge / Facts</option></select></div>
+   <div class="field full"><label>Topic / Idea</label><textarea id="storyTopic" placeholder="अपनी कहानी का विषय लिखो..."></textarea></div>
+   <div class="field"><label>Language</label><select id="storyLang"><option>Hindi</option><option>Hinglish</option><option>English</option></select></div>
+   <div class="field"><label>Tone</label><select id="storyTone"><option>Deep and powerful</option><option>Suspenseful</option><option>Emotional</option><option>Simple and informative</option></select></div>
+  </div><div class="actions"><button class="btn purple" onclick="makeBrief()">Prepare Story Brief</button><button class="btn secondary" onclick="clearStory()">Clear</button></div><div class="result" id="storyResult">तुम्हारा story brief यहाँ दिखेगा।</div><div class="note">यहाँ अभी brief builder है, AI model से script बनना नहीं।</div></div>
+  <div class="footeractions"><button class="btn secondary" onclick="go('home')">← Back</button><button class="btn" onclick="go('voice')">Next: Voice →</button></div>
+ </section>
+
+ <section class="page" id="voice">
+  <div class="eyebrow">VOICE WORKSPACE</div><h1 class="title">Voice Studio</h1><p class="sub">दोनों विकल्प एक ही स्क्रीन पर हैं। हर बार खुद चुनो — credits खत्म होने पर अपने-आप दूसरी voice पर switch नहीं होगा।</p>
+  <div class="choicegrid">
+   <div class="choice selected" id="elevenChoice" onclick="selectVoice('eleven')"><div class="tag">AI VOICE · API REQUIRED</div><h3>✦ ElevenLabs AI Voice</h3><p>Natural AI narration. इसके लिए तुम्हारा secure backend endpoint और authorized API access जरूरी है।</p></div>
+   <div class="choice" id="freeChoice" onclick="selectVoice('free')"><div class="tag">FREE · DEVICE BASED</div><h3>◖ Free Device Voice</h3><p>Browser/device में उपलब्ध आवाज़। Hindi voices और quality फोन के अनुसार अलग हो सकती है।</p></div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+   <div class="field"><label>अपना text लिखो</label><textarea id="voiceText" placeholder="यहाँ narration लिखो..."></textarea></div>
+   <div id="elevenFields" class="formgrid">
+    <div class="field"><label>Backend endpoint</label><input id="endpoint" placeholder="https://your-server.com/api/voice"></div>
+    <div class="field"><label>Voice ID (optional)</label><input id="voiceId" placeholder="Your authorized Voice ID"></div>
+   </div>
+   <div id="freeFields" style="display:none;margin-top:14px">
+    <div class="formgrid">
+     <div class="field"><label>Device voice</label><select id="deviceVoice"><option value="">Loading available voices…</option></select></div>
+     <div class="field"><label>Speed</label><input id="rate" type="range" min=".6" max="1.4" step=".1" value="1"></div>
+     <div class="field"><label>Pitch</label><input id="pitch" type="range" min=".7" max="1.3" step=".1" value="1"></div>
+    </div>
+   </div>
+   <div class="actions"><button class="btn purple" id="elevenBtn" onclick="callEleven()">Generate with ElevenLabs</button><button class="btn" id="freeBtn" style="display:none" onclick="speakFree()">▶ Play Free Voice</button><button class="btn secondary" id="stopBtn" style="display:none" onclick="stopFree()">Stop</button></div>
+   <div class="status" id="voiceStatus">ElevenLabs चुनने पर endpoint में तुम्हारे अपने backend का URL देना होगा। API key कभी इस public webpage में मत डालना।</div>
+  </div>
+  <div class="footeractions"><button class="btn secondary" onclick="go('story')">← Back</button><button class="btn" onclick="go('animation')">Next: Animation →</button></div>
+ </section>
+
+ <section class="page" id="animation">
+  <div class="eyebrow">SCENE BUILDER</div><h1 class="title">2D Animation Studio</h1><p class="sub">यहाँ scenes और movement का storyboard तैयार होगा। अभी यह storyboard planner है, rendered animation engine नहीं।</p>
+  <div class="panel"><div class="formgrid">
+   <div class="field"><label>Animation style</label><select id="animStyle"><option>2D Cartoon</option><option>Flat vector</option><option>Anime-inspired original style</option></select></div>
+   <div class="field"><label>Frame ratio</label><select id="animRatio"><option>9:16 — Shorts / Reels</option><option>16:9 — YouTube</option><option>1:1 — Square</option></select></div>
+   <div class="field full"><label>Character description</label><textarea id="character" placeholder="Character का original look और कपड़े लिखो..."></textarea></div>
+   <div class="field full"><label>Scene and movement</label><textarea id="movement" placeholder="उदाहरण: character कमरे में चलता है, रुककर खिड़की की ओर देखता है..."></textarea></div>
+  </div><div class="actions"><button class="btn purple" onclick="buildScene()">Add Scene to Storyboard</button><button class="btn secondary" onclick="clearScenes()">Clear Storyboard</button></div><div class="result" id="sceneResult">अभी कोई scene नहीं जोड़ा गया।</div><div class="note">Actual character rigging, frame rendering और MP4 export के लिए animation/rendering backend जोड़ना होगा।</div></div>
+  <div class="footeractions"><button class="btn secondary" onclick="go('voice')">← Back</button><button class="btn" onclick="go('video')">Next: Video →</button></div>
+ </section>
+
+ <section class="page" id="video">
+  <div class="eyebrow">VIDEO WORKSPACE</div><h1 class="title">Video Studio</h1><p class="sub">अपने finished video को चुनो और project details तैयार करो। इस starter में video upload preview उपलब्ध है; server पर upload या AI editing नहीं।</p>
+  <div class="panel"><div class="formgrid">
+   <div class="field full"><label>Select video file</label><input id="videoFile" type="file" accept="video/*" onchange="previewVideo(event)"></div>
+   <div class="field"><label>Export ratio</label><select id="exportRatio"><option>9:16 Vertical</option><option>16:9 Landscape</option><option>1:1 Square</option></select></div>
+   <div class="field"><label>Project title</label><input id="projectTitle" placeholder="My REXORA video"></div>
+  </div><video id="videoPreview" controls playsinline style="display:none;width:100%;max-height:340px;background:#05070c;border-radius:12px;margin-top:15px"></video><div class="status" id="videoStatus">कोई वीडियो चुना नहीं गया।</div></div>
+  <div class="footeractions"><button class="btn secondary" onclick="go('animation')">← Back</button><button class="btn" onclick="go('trends')">Next: Research →</button></div>
+ </section>
+
+ <section class="page" id="trends">
+  <div class="eyebrow">DISCOVER IDEAS</div><h1 class="title">Trend Research</h1><p class="sub">अपना niche और audience लिखकर research brief बनाओ। Live trends और viral analytics के लिए बाद में trusted data sources/API चाहिए।</p>
+  <div class="panel"><div class="formgrid">
+   <div class="field"><label>Your niche</label><input id="niche" placeholder="जैसे horror stories, facts, motivation"></div>
+   <div class="field"><label>Platform</label><select id="platform"><option>YouTube</option><option>Instagram</option><option>Both</option></select></div>
+   <div class="field"><label>Audience</label><input id="audience" placeholder="जैसे Hindi-speaking viewers"></div>
+   <div class="field"><label>Content format</label><select id="trendFormat"><option>Short videos</option><option>Long videos</option><option>Both</option></select></div>
+  </div><div class="actions"><button class="btn purple" onclick="researchBrief()">Create Research Brief</button></div><div class="result" id="trendResult">तुम्हारा research brief यहाँ दिखेगा।</div><div class="note">यह live trend report नहीं है और views/virality की guarantee नहीं देता।</div></div>
+  <div class="footeractions"><button class="btn secondary" onclick="go('video')">← Back</button><button class="btn" onclick="go('publish')">Next: Publish →</button></div>
+ </section>
+
+ <section class="page" id="publish">
+  <div class="eyebrow">SHARE YOUR WORK</div><h1 class="title">Publish & Share</h1><p class="sub">Title, description और hashtags तैयार करो। Direct upload के लिए official YouTube/Instagram authorization और backend integration अभी बाकी है।</p>
+  <div class="panel"><div class="formgrid">
+   <div class="field full"><label>Video title</label><input id="pubTitle" placeholder="अपना video title लिखो"></div>
+   <div class="field full"><label>Description</label><textarea id="pubDesc" placeholder="Video के बारे में लिखो..."></textarea></div>
+   <div class="field full"><label>Hashtags</label><input id="hashtags" placeholder="#shorts #motivation"></div>
+  </div><div class="actions"><button class="btn purple" onclick="makeCaption()">Prepare Caption</button><button class="btn secondary" onclick="copyCaption()">Copy Caption</button></div><div class="result" id="captionResult">तुम्हारा caption यहाँ दिखेगा।</div><div class="status">Direct upload status: Not connected. किसी platform का password यहाँ मत डालना। OAuth और official APIs से सुरक्षित connection बनाना होगा।</div></div>
+  <div class="footeractions"><button class="btn secondary" onclick="go('trends')">← Back</button><button class="btn" onclick="go('home')">Finish ✓</button></div>
+ </section>
+</main>
+</div>
+<nav class="mobilebar">
+ <button class="active" data-page="home"><span>⌂</span>Home</button>
+ <button data-page="story"><span>✎</span>Story</button>
+ <button data-page="voice"><span>◖</span>Voice</button>
+ <button data-page="animation"><span>▣</span>Animate</button>
+ <button data-page="publish"><span>◎</span>Publish</button>
+</nav>
+<script>
+const pageNames={home:'Dashboard',story:'AI Story Studio',voice:'Voice Studio',animation:'2D Animation',video:'Video Studio',trends:'Trend Research',publish:'Publish & Share'};
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumbname').textContent=pageNames[id]||id;window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function makeBrief(){let t=document.getElementById('storyTopic').value.trim();if(!t){alert('पहले कहानी का विषय लिखो।');return}document.getElementById('storyResult').textContent=`REXORA STORY BRIEF\nFormat: ${storyFormat.value}\nStyle: ${storyStyle.value}\nLanguage: ${storyLang.value}\nTone: ${storyTone.value}\nTopic: ${t}\n\nNext: इस brief को AI story backend से जोड़कर पूरी script generate की जा सकती है।`;}
+function clearStory(){storyTopic.value='';storyResult.textContent='तुम्हारा story brief यहाँ दिखेगा।'}
+let voiceMode='eleven';
+function selectVoice(mode){voiceMode=mode;elevenChoice.classList.toggle('selected',mode==='eleven');freeChoice.classList.toggle('selected',mode==='free');elevenFields.style.display=mode==='eleven'?'grid':'none';freeFields.style.display=mode==='free'?'block':'none';elevenBtn.style.display=mode==='eleven'?'inline-block':'none';freeBtn.style.display=mode==='free'?'inline-block':'none';stopBtn.style.display=mode==='free'?'inline-block':'none';voiceStatus.textContent=mode==='eleven'?'ElevenLabs के लिए secure backend endpoint जरूरी है। API key public HTML में न रखें।':'Free voice आपके browser/device की speech service का उपयोग करती है।';}
+function loadVoices(){if(!('speechSynthesis'in window)){deviceVoice.innerHTML='<option>Speech synthesis not supported</option>';return}let vs=speechSynthesis.getVoices();deviceVoice.innerHTML='';vs.forEach((v,i)=>{let o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';deviceVoice.appendChild(o)});if(!vs.length)deviceVoice.innerHTML='<option value="">No voices available on this device</option>'}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function speakFree(){let text=voiceText.value.trim();if(!text){alert('पहले narration text लिखो।');return}if(!('speechSynthesis'in window)){voiceStatus.textContent='इस browser में Free Voice उपलब्ध नहीं है।';return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);let vs=speechSynthesis.getVoices();let v=vs[Number(deviceVoice.value)];if(v)u.voice=v;u.rate=Number(rate.value);u.pitch=Number(pitch.value);u.onstart=()=>voiceStatus.textContent='Free device voice चल रही है।';u.onend=()=>voiceStatus.textContent='Voice playback पूरा हुआ।';u.onerror=()=>voiceStatus.textContent='इस device पर voice playback नहीं हो पाया।';speechSynthesis.speak(u)}
+function stopFree(){if('speechSynthesis'in window)speechSynthesis.cancel();voiceStatus.textContent='Playback रोक दिया गया।'}
+async function callEleven(){let text=voiceText.value.trim(),url=endpoint.value.trim(),id=voiceId.value.trim();if(!text||!url){alert('Text और अपने secure backend का endpoint भरें।');return}if(!url.startsWith('https://')){alert('Secure HTTPS backend endpoint इस्तेमाल करें।');return}voiceStatus.textContent='Backend से संपर्क किया जा रहा है…';elevenBtn.disabled=true;try{let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,voice_id:id})});if(!r.ok)throw new Error('Backend response '+r.status);let ct=r.headers.get('content-type')||'';if(ct.includes('audio')){let blob=await r.blob(),audio=new Audio(URL.createObjectURL(blob));await audio.play();voiceStatus.textContent='Backend से audio मिला और playback शुरू हुआ।'}else{let data=await r.json();if(data.audio_url){let audio=new Audio(data.audio_url);await audio.play();voiceStatus.textContent='Backend audio URL से playback शुरू हुआ।'}else{voiceStatus.textContent='Backend response मिला, लेकिन उसमें audio या audio_url नहीं है।';}}}catch(e){voiceStatus.textContent='कनेक्शन नहीं हुआ: '+e.message+'. सही backend endpoint और CORS configuration जाँचें।'}finally{elevenBtn.disabled=false}}
+let scenes=[];function buildScene(){let c=character.value.trim(),m=movement.value.trim();if(!c||!m){alert('Character और movement दोनों लिखो।');return}scenes.push({c,m});sceneResult.textContent=scenes.map((s,i)=>`SCENE ${i+1}\nCharacter: ${s.c}\nMovement: ${s.m}`).join('\n\n');}
+function clearScenes(){scenes=[];sceneResult.textContent='अभी कोई scene नहीं जोड़ा गया।';}
+function previewVideo(e){let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);videoPreview.src=url;videoPreview.style.display='block';videoStatus.textContent=`Selected: ${f.name} · ${(f.size/1024/1024).toFixed(1)} MB. यह preview केवल इसी browser में है।`;}
+function researchBrief(){if(!niche.value.trim()){alert('पहले niche लिखो।');return}trendResult.textContent=`RESEARCH BRIEF\nNiche: ${niche.value}\nPlatform: ${platform.value}\nAudience: ${audience.value||'Not specified'}\nFormat: ${trendFormat.value}\n\nResearch checklist:\n1. हाल के सफल videos के विषय नोट करो।\n2. पहले 2 seconds का hook compare करो।\n3. Comments में audience के सवाल देखो।\n4. अपने original angle से idea बनाओ।\n\nयह live trend data नहीं है।`;}
+function makeCaption(){let t=pubTitle.value.trim();if(!t){alert('Video title लिखो।');return}captionResult.textContent=`${t}\n\n${pubDesc.value}\n\n${hashtags.value}`.trim();}
+function copyCaption(){let t=captionResult.textContent;if(!t||t==='तुम्हारा caption यहाँ दिखेगा।'){alert('पहले caption तैयार करो।');return}navigator.clipboard?.writeText(t).then(()=>alert('Caption copied')).catch(()=>alert('इस browser में clipboard अनुमति नहीं मिली।'));}
+</script>
+</body>
+</html>
