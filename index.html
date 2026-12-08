@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>AI Creator Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f4f7fb;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px;background:linear-gradient(135deg,#172554,#312e81);border-bottom:1px solid #334155}
+h1{font-size:24px;margin:0 0 5px}p{color:#cbd5e1;line-height:1.5}.wrap{max-width:760px;margin:auto;padding:16px}
+.card{background:#121d30;border:1px solid #29364b;border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;font-weight:650;margin:12px 0 7px}input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #40506a;background:#0b1424;color:#fff;font:inherit}
+textarea{min-height:100px;resize:vertical}button{border:0;border-radius:11px;padding:12px 15px;font-weight:700;background:#7c3aed;color:white;font-size:15px;cursor:pointer;margin:7px 5px 0 0}
+button.secondary{background:#26364f}button:disabled{opacity:.5}.muted{font-size:13px;color:#a9b7ca}.out{white-space:pre-wrap;background:#0a1322;border:1px solid #334155;border-radius:10px;padding:13px;min-height:60px;line-height:1.55}.row{display:flex;gap:8px;flex-wrap:wrap}.pill{display:inline-block;border:1px solid #475569;border-radius:99px;padding:5px 9px;font-size:12px;color:#cbd5e1}
+footer{padding:20px;text-align:center;color:#94a3b8;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="pill">FREE STARTER • MOBILE FRIENDLY</div>
+<h1>✨ AI Creator Studio</h1>
+<p>एक Hint से अपनी short-video की planning शुरू करो।</p>
+</div></header>
+<main class="wrap">
+<section class="card">
+<h2>1. अपना वीडियो बताओ</h2>
+<label for="hint">Video Hint / Topic</label>
+<textarea id="hint" placeholder="जैसे: एक गरीब बच्चे की मेहनत और सफलता की 30 सेकंड की प्रेरणादायक कहानी"></textarea>
+<label for="niche">तुम्हारी Niche</label>
+<select id="niche"><option>Motivational Stories</option><option>Horror Stories</option><option>Knowledge / Facts</option><option>Emotional Stories</option><option>Devotional Stories</option><option>Comedy</option><option>Education</option><option>Other</option></select>
+<label for="duration">वीडियो की अवधि</label>
+<select id="duration"><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select>
+<button onclick="makePlan()">✨ Script और Video Plan बनाओ</button>
+<p class="muted">यह मुफ्त starter demo है। अभी यह बाहरी AI API के बिना एक editable draft बनाता है।</p>
+</section>
+<section class="card">
+<h2>2. Script Draft</h2><div id="script" class="out">तुम्हारा script यहाँ आएगा।</div>
+<div class="row"><button class="secondary" onclick="copyText('script')">Copy Script</button><button class="secondary" onclick="speak()">🔊 आवाज़ सुनो</button><button class="secondary" onclick="stopSpeak()">रोकें</button></div>
+<p class="muted">आवाज़ तुम्हारे मोबाइल/ब्राउज़र की उपलब्ध Hindi speech voice पर निर्भर करेगी। यह MP3 export नहीं करता।</p>
+</section>
+<section class="card">
+<h2>3. Scene Prompts</h2><div id="scenes" class="out">Scene prompts यहाँ आएँगे।</div>
+<button class="secondary" onclick="copyText('scenes')">Copy Scene Prompts</button>
+</section>
+<section class="card">
+<h2>4. Upload Details</h2>
+<label for="title">Title</label><input id="title" placeholder="वीडियो का Title">
+<label for="desc">Description</label><textarea id="desc" placeholder="वीडियो की Description"></textarea>
+<label for="tags">Hashtags</label><input id="tags" placeholder="#shorts #hindi #story">
+<button class="secondary" onclick="copyUpload()">Copy Upload Details</button>
+</section>
+<section class="card">
+<h2>5. अगला चरण</h2>
+<p>अभी इस starter में script draft, scene prompts, copy और browser voice preview है। असली AI script, downloadable voice/video, cloud storage और YouTube/Instagram auto-publishing के लिए अलग सेवाओं व API permissions की जरूरत होगी।</p>
+<div class="pill">No account connection yet</div>
+</section>
+</main>
+<footer>AI Creator Studio • Free starter prototype</footer>
+<script>
+function makePlan(){
+ const hint=document.getElementById('hint').value.trim();
+ const niche=document.getElementById('niche').value;
+ const duration=Number(document.getElementById('duration').value);
+ if(!hint){alert('पहले अपना Hint लिखो।');return}
+ const intro = `क्या तुमने कभी सोचा है? ${hint}`;
+ const middle = `शुरुआत में रास्ता आसान नहीं था। कई मुश्किलें आईं, लेकिन उसने हार मानने के बजाय हर दिन एक छोटा कदम आगे बढ़ाया। धीरे-धीरे उसकी मेहनत रंग लाई।`;
+ const end = `याद रखो—बदलाव एक दिन में नहीं आता, लेकिन हर दिन की कोशिश तुम्हें मंज़िल के करीब ले जाती है।`;
+ let script = `${intro}\n\n${middle}\n\n${end}\n\n[नोट: यह शुरुआती ड्राफ्ट है। अपनी कहानी के अनुसार नाम, घटनाएँ और तथ्य संपादित करो।]`;
+ if(niche==='Horror Stories') script=`रात के सन्नाटे में ${hint}।\n\nसब कुछ सामान्य लग रहा था, तभी एक अनजानी आवाज़ सुनाई दी। उसने पीछे मुड़कर देखा—वहाँ कोई नहीं था। लेकिन दरवाज़े के नीचे से एक पर्ची अंदर सरक आई।\n\nउस पर लिखा था: “पीछे मत देखना।”\n\n[अगले भाग के लिए कहानी यहाँ रोकें।]`;
+ if(niche==='Knowledge / Facts') script=`क्या तुम जानते हो? ${hint}\n\nइस विषय की सबसे दिलचस्प बात यह है कि इसके पीछे एक ऐसा तथ्य है जिसे बहुत से लोग नहीं जानते। इसे समझने के लिए पहले इसका मूल कारण जानना जरूरी है।\n\n[यहाँ सत्यापित तथ्य, स्रोत और छोटा उदाहरण जोड़ें।]\n\nऐसी और जानकारी के लिए जुड़े रहें।`;
+ document.getElementById('script').textContent=script;
+ const scenes=`Scene 1 (Hook): ${hint}. Vertical 9:16, clear subject, cinematic composition.\n\nScene 2 (Setup): मुख्य किरदार/विषय का परिचय। Consistent character design, expressive visuals.\n\nScene 3 (Main moment): कहानी का सबसे महत्वपूर्ण पल। Smooth camera movement, readable action.\n\nScene 4 (Ending): भावनात्मक या यादगार अंतिम दृश्य। Leave clean space for captions.\n\nStyle: ${niche}, vertical 9:16, no logos, no random text, consistent characters.`;
+ document.getElementById('scenes').textContent=scenes;
+ document.getElementById('title').value=hint.length>58?hint.slice(0,55)+'...':hint;
+ document.getElementById('desc').value=script;
+ document.getElementById('tags').value='#shorts #hindi #'+niche.toLowerCase().replace(/[^a-z0-9]+/g,'');
+}
+function copyText(id){let t=document.getElementById(id).textContent;navigator.clipboard?.writeText(t).then(()=>alert('Copied!')).catch(()=>alert('Text select karke copy kar lo.'))}
+function speak(){let t=document.getElementById('script').textContent;if(!t||t.includes('यहाँ आएगा'))return alert('पहले script बनाओ।');if(!('speechSynthesis'in window))return alert('इस browser में voice preview उपलब्ध नहीं है।');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u)}
+function stopSpeak(){if('speechSynthesis'in window)speechSynthesis.cancel()}
+function copyUpload(){let t='Title: '+document.getElementById('title').value+'\n\nDescription: '+document.getElementById('desc').value+'\n\nHashtags: '+document.getElementById('tags').value;navigator.clipboard?.writeText(t).then(()=>alert('Upload details copied!')).catch(()=>alert(t))}
+</script>
+</body></html>
